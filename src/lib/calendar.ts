@@ -29,31 +29,33 @@ export const DATE_EVENT: CalendarEvent = {
 };
 
 /**
- * The second date is dinner at 8 PM at Neemsi, but the day is Nithya's call,
- * so the event is built from whichever she picks.
+ * Second date Take Two: back in Indiranagar for the 12:00-1:30 PM pre-shift
+ * window (matching Dual Room, wrapping before Nithya's 2 PM shift). Sunday is
+ * Plan A; Thursday is the fallback on her current Thu/Fri weekly off.
  */
 export const SECOND_DATE_DAYS = [
   {
     id: "sun",
-    label: "Sunday, Nov 1",
-    long: "Sunday, November 1, 2026",
-    startUtc: "20261101T143000Z", // 20:00 IST
-    endUtc: "20261101T163000Z", //   22:00 IST
+    label: "Sun, Dec 13",
+    sub: "Pre-shift · 12:00–1:30 PM",
+    long: "Sunday, December 13, 2026",
+    startUtc: "20261213T063000Z", // 12:00 IST
+    endUtc: "20261213T080000Z", //   13:30 IST
   },
   {
-    id: "mon",
-    label: "Monday, Nov 2",
-    long: "Monday, November 2, 2026",
-    startUtc: "20261102T143000Z", // 20:00 IST
-    endUtc: "20261102T163000Z", //   22:00 IST
+    id: "thu",
+    label: "Thu, Dec 17",
+    sub: "Weekly off · 12:00–1:30 PM",
+    long: "Thursday, December 17, 2026",
+    startUtc: "20261217T063000Z", // 12:00 IST
+    endUtc: "20261217T080000Z", //   13:30 IST
   },
 ] as const;
 
 export const SECOND_DATE_VENUE = {
-  label: "Neemsi",
-  long: "Neemsi, JP Nagar 6th Phase, Bengaluru",
-  mapUrl:
-    "https://www.google.com/maps/search/?api=1&query=Neemsi+Restaurant+JP+Nagar+Bengaluru",
+  label: "Buco",
+  long: "Buco, Indiranagar, Bengaluru",
+  mapUrl: "https://maps.app.goo.gl/KempsQvafNtSJWmk7",
 };
 
 export type SecondDateDay = (typeof SECOND_DATE_DAYS)[number];
@@ -63,12 +65,12 @@ export function secondDateEvent(day: SecondDateDay): CalendarEvent {
   return {
     title: "Second Date With the Pro 🌹",
     description:
-      "Follow-up dinner. Agenda: review last meeting's action items, more talking from the engineer, and dessert. Map: " +
+      "Take two, back in the 12:00-1:30 PM pre-shift window. Agenda: Thailand & wedding debrief, driving status check, and finding a worthy successor to the Mont Blanc. Map: " +
       venue.mapUrl,
     location: venue.long,
     startUtc: day.startUtc,
     endUtc: day.endUtc,
-    uid: `dinner-${day.startUtc.slice(0, 8)}-ashuthosh@ashuthosh.de`,
+    uid: `second-date-${day.startUtc.slice(0, 8)}-ashuthosh@ashuthosh.de`,
   };
 }
 

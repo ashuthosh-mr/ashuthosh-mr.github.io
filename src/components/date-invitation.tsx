@@ -297,10 +297,11 @@ function StatusBanner() {
         <span className="inv-status-check" aria-hidden>
           ✓
         </span>
-        Follow-up dinner requested
+        Take Two · Rescheduled
       </span>
       <p className="inv-status-sub">
-        As per the action items of the previous meeting.
+        Previous Neemsi sprint cancelled due to unscheduled engineer downtime.
+        Patch deployed.
       </p>
     </div>
   );
@@ -309,6 +310,37 @@ function StatusBanner() {
 /* ------------------------------------------------------------------ */
 /*  Second invitation                                                  */
 /* ------------------------------------------------------------------ */
+
+const VIBE_OPTIONS = [
+  {
+    id: "storytime",
+    title: "Storytime",
+    sub: "Thailand, wedding, driving chaos",
+    reply:
+      "Noted. I'll bring zero interruptions, full attention, and noticeably better conversational throughput than Sept 27.",
+  },
+  {
+    id: "vent",
+    title: "Vent session",
+    sub: "Office nonsense & 2–11 PM survival",
+    reply:
+      "Approved. As a recent graduate of a toxic notice period, I am fully certified to listen and agree with everything you say.",
+  },
+  {
+    id: "nonsense",
+    title: "Strictly nonsense",
+    sub: "Zero work talk, just coffee & food",
+    reply:
+      "Work is officially banned from the table. Just good coffee, food, and testing whether Buco beats Dual Room.",
+  },
+  {
+    id: "lowbattery",
+    title: "Low-battery mode",
+    sub: "Easy company, short & sweet",
+    reply:
+      "Zero pressure to entertain or perform. Come as you are, grab a coffee, and head out right on time for your 2 PM shift.",
+  },
+] as const;
 
 function SecondInvitation({
   headingRef,
@@ -320,7 +352,9 @@ function SecondInvitation({
   downloadedUid: string | null;
 }) {
   const [dayId, setDayId] = useState<string>(SECOND_DATE_DAYS[0].id);
+  const [vibeId, setVibeId] = useState<string>(VIBE_OPTIONS[0].id);
   const day = SECOND_DATE_DAYS.find((d) => d.id === dayId)!;
+  const vibe = VIBE_OPTIONS.find((v) => v.id === vibeId)!;
   const venue = SECOND_DATE_VENUE;
   const event = secondDateEvent(day);
 
@@ -331,7 +365,7 @@ function SecondInvitation({
     >
       <div className="inv-head">
         <span className="inv-eyebrow">Confidential</span>
-        <span className="inv-ref">Ref · AMR/NR-02</span>
+        <span className="inv-ref">Ref · AMR/NR-02.1</span>
       </div>
 
       <div className="inv-ornament">
@@ -348,39 +382,47 @@ function SecondInvitation({
           Second Date With the Pro 😼
         </h1>
         <p className="inv-lede" style={{ textAlign: "center" }}>
-          Dear <strong>Nithya</strong>, following the successful conclusion of
-          our first meeting, a follow-up dinner is officially requested.
+          Dear <strong>Nithya</strong>, after an unexpectedly long
+          intermission, your calendar support engineer is officially requesting
+          Take Two.
         </p>
       </div>
 
       <div className="inv-slot">
         <div className="inv-slot-times">
-          <span>8:00 PM</span>
-          <span>10:00 PM</span>
+          <span>12:00 PM</span>
+          <span>1:30 PM</span>
         </div>
         <div className="inv-slot-bar">
           <span className="inv-slot-fill" />
         </div>
         <p className="inv-slot-note">
-          Dinner time. Extensions subject to Neemsi&apos;s closing time.
+          Same 90-minute Dual Room slot · hard stop before your 2:00 PM shift.
         </p>
       </div>
 
       <section className="inv-block">
-        <h2 className="inv-section-label">Your call, ma&apos;am</h2>
+        <h2 className="inv-section-label">Calendar support check</h2>
         <p className="inv-lede" style={{ marginTop: 0 }}>
-          Dinner is at Neemsi, JP Nagar. The engineer has picked the place;
-          the day is entirely up to the pro.
+          We&apos;re heading back to Indiranagar —{" "}
+          <strong>{venue.label}</strong> this time, same pre-shift timing as
+          last time. Plan A is tomorrow, or pick Thursday if HR&apos;s weekly
+          off roulette says otherwise.
         </p>
 
         <ChoiceGroup
           label="Day"
-          options={SECOND_DATE_DAYS.map((d) => ({ id: d.id, title: d.label }))}
+          options={SECOND_DATE_DAYS.map((d) => ({
+            id: d.id,
+            title: d.label,
+            sub: d.sub,
+          }))}
           value={dayId}
           onChange={setDayId}
         />
         <p className="inv-choice-note">
-          Text the engineer which day. He&apos;ll be there at 8.
+          Ping your calendar support engineer which one sticks. He&apos;ll
+          handle the booking.
         </p>
       </section>
 
@@ -391,7 +433,7 @@ function SecondInvitation({
         </div>
         <div className="inv-detail">
           <dt>Time</dt>
-          <dd>8:00 PM IST onwards</dd>
+          <dd>12:00 PM – 1:30 PM IST</dd>
         </div>
         <div className="inv-detail inv-detail--wide">
           <dt>Venue</dt>
@@ -412,28 +454,85 @@ function SecondInvitation({
         </div>
         <div className="inv-detail">
           <dt>Occasion</dt>
-          <dd>Our second date, dinner edition</dd>
+          <dd>Our second date, Take Two</dd>
         </div>
       </dl>
 
       <section className="inv-block">
+        <h2 className="inv-section-label">
+          Changelog since Sept 27 (Release notes)
+        </h2>
+        <div className="inv-incident">
+          <div className="inv-incident-grid">
+            <div className="inv-incident-row">
+              <span className="inv-incident-label">Nov sprint</span>
+              <span className="inv-incident-value">
+                Neemsi build rolled back — unscheduled engineer maintenance
+                (knee stiffness, anxiety, and post-resignation chaos).
+              </span>
+            </div>
+            <div className="inv-incident-row">
+              <span className="inv-incident-label">Engineer</span>
+              <span className="inv-incident-value">
+                Resigned Sept 28, survived the toxic notice period, and migrated
+                to a much healthier production environment.
+              </span>
+            </div>
+            <div className="inv-incident-row">
+              <span className="inv-incident-label">Off-day log</span>
+              <span className="inv-incident-value">
+                Mon/Tue → Sun/Mon → Thu/Fri. HR appears to be using a random
+                number generator.
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="inv-block">
         <h2 className="inv-section-label">Meeting agenda</h2>
         <ol className="inv-agenda">
-          <li>Review the action items from our first meeting.</li>
           <li>
-            Engineer to demonstrate improved in-person conversational
-            throughput. Results not guaranteed.
+            Full Thailand debrief and Tamil wedding review (still zero
+            PowerPoint slides).
           </li>
           <li>
-            Dinner, followed by a serious search for a dessert worthy of the
+            Driving school audit: confirm whether Bengaluru traffic is
+            officially in danger.
+          </li>
+          <li>
+            Mutual &ldquo;Survived a Toxic Workplace&rdquo; check-in — engineer
+            graduated ✓, Nithya&apos;s exit plan under review.
+          </li>
+          <li>
+            Buco tasting: search for anything worthy of dethroning the Dual Room
             Mont Blanc.
           </li>
-          <li>Continue investigating claims of being a pro. Still unverified.</li>
         </ol>
       </section>
 
       <section className="inv-block">
-        <h2 className="inv-section-label">Carried forward from last time</h2>
+        <h2 className="inv-section-label">Pick the table vibe</h2>
+        <ChoiceGroup
+          label="What are you in the mood for?"
+          options={VIBE_OPTIONS.map((v) => ({
+            id: v.id,
+            title: v.title,
+            sub: v.sub,
+          }))}
+          value={vibeId}
+          onChange={setVibeId}
+        />
+        <div className="inv-note" style={{ marginTop: "0.75rem" }}>
+          <h3 className="inv-section-label" style={{ margin: 0 }}>
+            Engineer&apos;s note
+          </h3>
+          <p>{vibe.reply}</p>
+        </div>
+      </section>
+
+      <section className="inv-block">
+        <h2 className="inv-section-label">Carried forward from Sept 27</h2>
         <ul className="inv-actions">
           <li className="inv-action-item">
             <span className="inv-action-check" aria-hidden>
@@ -441,7 +540,7 @@ function SecondInvitation({
             </span>
             <span>
               Engineer to improve in-person conversational throughput.{" "}
-              <span className="inv-progress">In progress</span>
+              <span className="inv-progress">Retrying at Buco</span>
             </span>
           </li>
           <li className="inv-action-item">
@@ -449,9 +548,9 @@ function SecondInvitation({
               <span className="inv-action-box inv-action-box--done">✓</span>
             </span>
             <span>
-              Nithya to recover from her cold and get some proper sleep.{" "}
+              Engineer to leave toxic workplace and stabilize systems.{" "}
               <span className="inv-progress inv-progress--done">
-                Cold: done. Sleep: pending
+                Migrated ✓
               </span>
             </span>
           </li>
@@ -471,11 +570,11 @@ function SecondInvitation({
         <h2 className="inv-section-label">Dress code</h2>
         <div className="inv-chips">
           <span className="inv-chip">Comfy</span>
-          <span className="inv-chip">Comfier</span>
-          <span className="inv-chip">Whatever you&apos;re already wearing</span>
+          <span className="inv-chip">Shift-ready</span>
+          <span className="inv-chip">Whatever makes 2–11 PM easier</span>
         </div>
         <p className="inv-lede" style={{ margin: 0 }}>
-          The engineer will try not to get distracted. No promises. 🙈
+          The engineer will try not to overheat again. No promises. 🙈
         </p>
       </section>
 
@@ -484,10 +583,9 @@ function SecondInvitation({
           Comfort clause
         </h2>
         <p>
-          Driving class, a family event, a friend, and then me. That&apos;s a
-          full day for a pro. Zero pressure: if you&apos;re tired, Monday works
-          just as well, and this meeting may be shortened, moved or turned into
-          dessert only at your discretion. 🌹
+          Squeezing in coffee before a 2–11 PM shift is a tight turnaround. Zero
+          pressure: if tomorrow gets hectic or you just need the morning to
+          yourself, we shift to Thursday or keep it to a quick catch-up. 🌹
         </p>
       </section>
 
@@ -496,14 +594,15 @@ function SecondInvitation({
           Risk assessment
         </h2>
         <p>
-          Last time&apos;s root cause, excessive cuteness, is expected to
-          happen again. The engineer has been warned and is attending anyway.
+          Last time&apos;s root cause, excessive cuteness, is expected to recur.
+          The engineer has been warned and is attending anyway.
         </p>
       </section>
 
       <section className="inv-cal">
         <p className="inv-cal-note">
-          {day.label} at {venue.label}. Blocking your calendar, as agreed.
+          {day.label} at {venue.label}. Blocking the pre-shift window, as
+          practiced.
         </p>
         <a
           className="inv-button inv-button--link"
@@ -532,8 +631,9 @@ function SecondInvitation({
 
       <div className="inv-foot">
         <p>
-          This invitation is non-transferable. Talking more than last time is
-          allowed, encouraged and honestly overdue.
+          This invitation is non-transferable, issued by your self-appointed
+          calendar support engineer. Talking more than Sept 27 is honestly
+          overdue.
         </p>
       </div>
     </div>
