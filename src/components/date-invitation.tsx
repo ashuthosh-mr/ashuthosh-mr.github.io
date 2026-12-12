@@ -3,11 +3,10 @@
 import { Ornament, Petal, Sprig } from "@/components/date-florals";
 import {
   DATE_EVENT,
-  SECOND_DATE_DAYS,
+  SECOND_DATE_EVENT,
   SECOND_DATE_VENUE,
   buildIcs,
   googleCalendarUrl,
-  secondDateEvent,
   type CalendarEvent,
 } from "@/lib/calendar";
 import Link from "next/link";
@@ -27,6 +26,7 @@ function isTheRightPerson(value: string) {
 }
 
 const FIRST_GOOGLE_URL = googleCalendarUrl(DATE_EVENT);
+const SECOND_GOOGLE_URL = googleCalendarUrl(SECOND_DATE_EVENT);
 
 type FallingPetal = {
   id: number;
@@ -297,11 +297,11 @@ function StatusBanner() {
         <span className="inv-status-check" aria-hidden>
           ✓
         </span>
-        Take Two · Rescheduled
+        Take Two · Confirmed
       </span>
       <p className="inv-status-sub">
         Previous Neemsi sprint cancelled due to unscheduled engineer downtime.
-        Patch deployed.
+        New coordinates locked in.
       </p>
     </div>
   );
@@ -331,7 +331,7 @@ const VIBE_OPTIONS = [
     title: "Strictly nonsense",
     sub: "Zero work talk, just coffee & food",
     reply:
-      "Work is officially banned from the table. Just good coffee, food, and testing whether Buco beats Dual Room.",
+      "Work is officially banned from the table. Just good coffee, food, and testing whether The Faith Cafe beats Dual Room.",
   },
   {
     id: "lowbattery",
@@ -351,12 +351,9 @@ function SecondInvitation({
   onDownload: (event: CalendarEvent) => void;
   downloadedUid: string | null;
 }) {
-  const [dayId, setDayId] = useState<string>(SECOND_DATE_DAYS[0].id);
   const [vibeId, setVibeId] = useState<string>(VIBE_OPTIONS[0].id);
-  const day = SECOND_DATE_DAYS.find((d) => d.id === dayId)!;
   const vibe = VIBE_OPTIONS.find((v) => v.id === vibeId)!;
   const venue = SECOND_DATE_VENUE;
-  const event = secondDateEvent(day);
 
   return (
     <div
@@ -382,9 +379,9 @@ function SecondInvitation({
           Second Date With the Pro 😼
         </h1>
         <p className="inv-lede" style={{ textAlign: "center" }}>
-          Dear <strong>Nithya</strong>, after an unexpectedly long
-          intermission, your calendar support engineer is officially requesting
-          Take Two.
+          Dear <strong>Nithya</strong>, after an unexpectedly long intermission
+          — and extensive venue research — your calendar support engineer is
+          pleased to confirm Take Two.
         </p>
       </div>
 
@@ -401,35 +398,10 @@ function SecondInvitation({
         </p>
       </div>
 
-      <section className="inv-block">
-        <h2 className="inv-section-label">Calendar support check</h2>
-        <p className="inv-lede" style={{ marginTop: 0 }}>
-          We&apos;re heading back to Indiranagar —{" "}
-          <strong>{venue.label}</strong> this time, same pre-shift timing as
-          last time. Plan A is tomorrow, or pick Thursday if HR&apos;s weekly
-          off roulette says otherwise.
-        </p>
-
-        <ChoiceGroup
-          label="Day"
-          options={SECOND_DATE_DAYS.map((d) => ({
-            id: d.id,
-            title: d.label,
-            sub: d.sub,
-          }))}
-          value={dayId}
-          onChange={setDayId}
-        />
-        <p className="inv-choice-note">
-          Ping your calendar support engineer which one sticks. He&apos;ll
-          handle the booking.
-        </p>
-      </section>
-
       <dl className="inv-details">
         <div className="inv-detail">
           <dt>Date</dt>
-          <dd>{day.long}</dd>
+          <dd>Sunday, December 13, 2026</dd>
         </div>
         <div className="inv-detail">
           <dt>Time</dt>
@@ -505,8 +477,8 @@ function SecondInvitation({
             graduated ✓, Nithya&apos;s exit plan under review.
           </li>
           <li>
-            Buco tasting: search for anything worthy of dethroning the Dual Room
-            Mont Blanc.
+            The Faith Cafe tasting: put heavy venue research up against the Dual
+            Room Mont Blanc.
           </li>
         </ol>
       </section>
@@ -540,7 +512,7 @@ function SecondInvitation({
             </span>
             <span>
               Engineer to improve in-person conversational throughput.{" "}
-              <span className="inv-progress">Retrying at Buco</span>
+              <span className="inv-progress">Retrying at The Faith Cafe</span>
             </span>
           </li>
           <li className="inv-action-item">
@@ -584,8 +556,8 @@ function SecondInvitation({
         </h2>
         <p>
           Squeezing in coffee before a 2–11 PM shift is a tight turnaround. Zero
-          pressure: if tomorrow gets hectic or you just need the morning to
-          yourself, we shift to Thursday or keep it to a quick catch-up. 🌹
+          pressure: if the morning gets hectic, we keep it short and sweet and
+          wrap right on time for your 2 PM shift. 🌹
         </p>
       </section>
 
@@ -601,12 +573,12 @@ function SecondInvitation({
 
       <section className="inv-cal">
         <p className="inv-cal-note">
-          {day.label} at {venue.label}. Blocking the pre-shift window, as
+          Sunday, Dec 13 at {venue.label}. Blocking your pre-shift calendar, as
           practiced.
         </p>
         <a
           className="inv-button inv-button--link"
-          href={googleCalendarUrl(event)}
+          href={SECOND_GOOGLE_URL}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -615,9 +587,11 @@ function SecondInvitation({
         <button
           className="inv-button inv-button--ghost"
           type="button"
-          onClick={() => onDownload(event)}
+          onClick={() => onDownload(SECOND_DATE_EVENT)}
         >
-          {downloadedUid === event.uid ? "Downloaded ✓" : "Apple / Outlook (.ics)"}
+          {downloadedUid === SECOND_DATE_EVENT.uid
+            ? "Downloaded ✓"
+            : "Apple / Outlook (.ics)"}
         </button>
         <a
           className="inv-button inv-button--ghost inv-button--link"

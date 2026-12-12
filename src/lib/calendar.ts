@@ -29,50 +29,25 @@ export const DATE_EVENT: CalendarEvent = {
 };
 
 /**
- * Second date Take Two: back in Indiranagar for the 12:00-1:30 PM pre-shift
- * window (matching Dual Room, wrapping before Nithya's 2 PM shift). Sunday is
- * Plan A; Thursday is the fallback on her current Thu/Fri weekly off.
+ * Second date Take Two: confirmed for Sunday, Dec 13, 12:00-1:30 PM IST at
+ * The Faith Cafe, Indiranagar (same pre-shift window as Dual Room).
  */
-export const SECOND_DATE_DAYS = [
-  {
-    id: "sun",
-    label: "Sun, Dec 13",
-    sub: "Pre-shift · 12:00–1:30 PM",
-    long: "Sunday, December 13, 2026",
-    startUtc: "20261213T063000Z", // 12:00 IST
-    endUtc: "20261213T080000Z", //   13:30 IST
-  },
-  {
-    id: "thu",
-    label: "Thu, Dec 17",
-    sub: "Weekly off · 12:00–1:30 PM",
-    long: "Thursday, December 17, 2026",
-    startUtc: "20261217T063000Z", // 12:00 IST
-    endUtc: "20261217T080000Z", //   13:30 IST
-  },
-] as const;
-
 export const SECOND_DATE_VENUE = {
-  label: "Buco",
-  long: "Buco, Indiranagar, Bengaluru",
-  mapUrl: "https://maps.app.goo.gl/KempsQvafNtSJWmk7",
+  label: "The Faith Cafe",
+  long: "The Faith Cafe, Indiranagar, Bengaluru",
+  mapUrl: "https://maps.app.goo.gl/c5c2AmdUPgDQDfjF8",
 };
 
-export type SecondDateDay = (typeof SECOND_DATE_DAYS)[number];
-
-export function secondDateEvent(day: SecondDateDay): CalendarEvent {
-  const venue = SECOND_DATE_VENUE;
-  return {
-    title: "Second Date With the Pro 🌹",
-    description:
-      "Take two, back in the 12:00-1:30 PM pre-shift window. Agenda: Thailand & wedding debrief, driving status check, and finding a worthy successor to the Mont Blanc. Map: " +
-      venue.mapUrl,
-    location: venue.long,
-    startUtc: day.startUtc,
-    endUtc: day.endUtc,
-    uid: `second-date-${day.startUtc.slice(0, 8)}-ashuthosh@ashuthosh.de`,
-  };
-}
+export const SECOND_DATE_EVENT: CalendarEvent = {
+  title: "Second Date With the Pro 🌹",
+  description:
+    "Take two, back in the 12:00-1:30 PM pre-shift window. Agenda: Thailand & wedding debrief, driving status check, and testing The Faith Cafe against the Mont Blanc. Map: " +
+    SECOND_DATE_VENUE.mapUrl,
+  location: SECOND_DATE_VENUE.long,
+  startUtc: "20261213T063000Z", // Sun 13 Dec 2026, 12:00 IST
+  endUtc: "20261213T080000Z", //   Sun 13 Dec 2026, 13:30 IST
+  uid: "second-date-20261213-ashuthosh@ashuthosh.de",
+};
 
 export function googleCalendarUrl(event: CalendarEvent) {
   const params = new URLSearchParams({
