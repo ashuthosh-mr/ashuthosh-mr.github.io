@@ -129,10 +129,9 @@ export const DATA = {
   url: "https://ashuthosh.de",
   location: "Bengaluru, India",
   locationLink: "https://www.google.com/maps/place/bengaluru",
-  description:
-    "Senior Hardware Design Engineer at Calligo Technologies. I work on many-core RISC-V SoCs, computer architecture, and performance modeling for compute-intensive workloads.",
+  description: "Senior Design Engineer at NXP Semiconductors.",
   summary:
-    "I am a hardware design engineer working across computer architecture, performance modeling, and hardware-software co-design.\n\nAt Calligo Technologies I am integrating a multi-core RISC-V SoC for AI/ML acceleration. Before that, four years at the CHIPS Lab, PES University, building performance models, trace-driven profilers, and FPGA accelerators for RISC-V and FPGA platforms.\n\nOutside engineering, I explore [photography](/foto).",
+    "I am a hardware design engineer working across computer architecture, performance modeling, and hardware-software co-design.\n\nOutside engineering, I explore [photography](/foto).",
   avatarUrl: "/me.jpg",
   scholarUrl: "https://scholar.google.com/citations?user=PHT5rD8AAAAJ&hl=en",
   skills: SKILLS,
@@ -168,6 +167,17 @@ export const DATA = {
 
   work: [
     {
+      company: "NXP Semiconductors",
+      href: "https://www.nxp.com/",
+      badges: [],
+      location: "Bengaluru, India",
+      title: "Senior Design Engineer",
+      logoUrl: "/logos/nxp.svg",
+      start: "Nov 2026",
+      end: "Present",
+      description: "",
+    },
+    {
       company: "Calligo Technologies",
       href: "https://calligotech.com/",
       badges: [],
@@ -175,7 +185,7 @@ export const DATA = {
       title: "Senior Hardware Design Engineer",
       logoUrl: "/logos/calligo.png",
       start: "Jan 2025",
-      end: "Present",
+      end: "Nov 2026",
       description:
         "• Drove platform selection for a multi-core RISC-V SoC targeting AI/ML acceleration, surveying open-source many-core frameworks and benchmarking projected core performance.\n• Specified and documented the core-to-cache interface, validating each transaction type against RTL waveforms and supporting an external team integrating a custom core.\n• Explored cache hierarchy configurations to improve cache performance while containing area.\n• Built out the memory subsystem and peripherals, including controller placement and a custom AXI4 peripheral.\n• Delivered periodic design releases and added automation scripts that simplified integration and simulation of the design.\n• Mentored an intern on a systolic-array matrix multiplier for DNN acceleration.",
     },

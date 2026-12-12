@@ -33,11 +33,11 @@ const personJsonLd = JSON.stringify({
     DATA.contact.social.GitHub.url,
     DATA.contact.social.LinkedIn.url,
   ],
-  jobTitle: "Senior Hardware Design Engineer",
+  jobTitle: "Senior Design Engineer",
   worksFor: {
     "@type": "Organization",
-    name: "Calligo Technologies",
-    url: "https://calligotech.com/",
+    name: "NXP Semiconductors",
+    url: "https://www.nxp.com/",
   },
   alumniOf: {
     "@type": "CollegeOrUniversity",
@@ -75,6 +75,7 @@ export const metadata: Metadata = {
   keywords: [
     "Ashuthosh M. R.",
     "Ashuthosh MR",
+    "NXP Semiconductors",
     "Calligo Technologies",
     "CHIPS Lab PES University",
     "computer architecture",
